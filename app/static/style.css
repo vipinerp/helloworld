@@ -1,0 +1,190 @@
+/* General Page Layout */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    margin: 0;
+    padding: 20px;
+    background-color: #f4f4f4;
+    color: #333;
+}
+
+h1, h2 {
+    color: #333;
+    margin-bottom: 0.5em;
+}
+
+h1 {
+    text-align: center;
+    margin-bottom: 1em;
+}
+
+h2 {
+    border-bottom: 1px solid #ddd;
+    padding-bottom: 0.3em;
+    margin-top: 1.5em;
+}
+
+/* Shifts Table */
+#shiftsTable {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+#shiftsTable th, #shiftsTable td {
+    border: 1px solid #ddd;
+    padding: 12px;
+    text-align: left;
+}
+
+#shiftsTable th {
+    background-color: #007bff;
+    color: white;
+    font-weight: bold;
+}
+
+#shiftsTable tbody tr:nth-child(even) {
+    background-color: #f9f9f9;
+}
+
+#shiftsTable tbody tr:hover {
+    background-color: #f1f1f1;
+}
+
+#shiftsTable td.actions button {
+    margin-right: 5px;
+    padding: 6px 10px;
+    font-size: 0.9em;
+}
+
+/* Input Form */
+#shiftForm {
+    background-color: #fff;
+    padding: 25px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    margin-bottom: 30px;
+}
+
+#shiftForm div {
+    margin-bottom: 15px;
+}
+
+#shiftForm label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+    color: #555;
+}
+
+#shiftForm input[type="text"],
+#shiftForm input[type="datetime-local"] {
+    width: calc(100% - 22px); /* Account for padding and border */
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box; /* Important for width calculation */
+}
+
+#shiftForm input[type="text"]:focus,
+#shiftForm input[type="datetime-local"]:focus {
+    border-color: #007bff;
+    outline: none;
+    box-shadow: 0 0 0 0.1rem rgba(0,123,255,.25);
+}
+
+/* Buttons */
+button {
+    background-color: #007bff;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    text-align: center;
+    text-decoration: none;
+    display: inline-block;
+    font-size: 1em;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+button:hover {
+    background-color: #0056b3;
+}
+
+#shiftForm button[type="submit"] {
+    background-color: #28a745; /* Green for Add/Update */
+}
+
+#shiftForm button[type="submit"]:hover {
+    background-color: #1e7e34;
+}
+
+#shiftForm #cancelEditButton {
+    background-color: #6c757d; /* Gray for Cancel */
+    margin-left: 10px;
+}
+
+#shiftForm #cancelEditButton:hover {
+    background-color: #545b62;
+}
+
+/* Ensure actions buttons in table are styled consistently */
+#shiftsTable .actions button {
+    background-color: #ffc107; /* Yellow for Edit */
+    color: #333;
+}
+#shiftsTable .actions button:hover {
+    background-color: #e0a800;
+}
+
+#shiftsTable .actions button + button { /* Delete button */
+    background-color: #dc3545; /* Red for Delete */
+    color: white;
+}
+#shiftsTable .actions button + button:hover {
+    background-color: #b02a37;
+}
+
+/* Responsive considerations for smaller screens */
+@media (max-width: 600px) {
+    body {
+        padding: 10px;
+    }
+
+    #shiftForm input[type="text"],
+    #shiftForm input[type="datetime-local"],
+    #shiftForm button {
+        width: 100%;
+        margin-bottom: 10px; /* Add some space between stacked elements */
+    }
+
+    #shiftForm div {
+        display: flex;
+        flex-direction: column;
+    }
+
+    #shiftForm label {
+        width: auto; /* Allow label to take full width */
+        margin-bottom: 5px;
+    }
+    
+    #shiftForm button,
+    #shiftForm #cancelEditButton {
+        width: auto; /* Allow buttons to size to content or be styled more specifically */
+        margin-left: 0; /* Reset margin for stacked layout */
+    }
+    
+    #shiftsTable, #shiftsTable th, #shiftsTable td {
+        font-size: 0.9em;
+    }
+    #shiftsTable td.actions button {
+        display: block;
+        margin-bottom: 5px;
+        width: 100%;
+    }
+    #shiftsTable td.actions button:last-child {
+        margin-bottom: 0;
+    }
+}
