@@ -1,74 +1,67 @@
 # Shift Scheduler Application
 
-A simple web application for managing employee shifts. This application allows users to view, add, edit, and delete shifts through a web interface.
+This is a simple web-based shift scheduler application for a 16x7 support team.
+It's built using Java and Spring Boot.
 
-## Features
+## Features (Current Implementation)
 
-- **View Shifts:** Display all scheduled shifts in a clear, tabular format.
-- **Add Shifts:** Add new shifts with employee name, start time, and end time.
-- **Edit Shifts:** Modify the details of existing shifts.
-- **Delete Shifts:** Remove shifts that are no longer needed.
-- **Responsive UI:** Basic responsiveness for usability on different screen sizes.
+- Automated weekly shift assignment for a team of 12.
+- Differentiates weekday and weekend shifts.
+- Assigns one member to a first shift (6:30 AM - 3:30 PM) on weekdays.
+- Assigns other members to a general shift (10:30 AM - 7:30 PM) on weekdays.
+- Assigns 4 members to weekend shifts (Saturday & Sunday, two shifts per day: 6:30 AM - 3:30 PM and 1:00 PM - 10:00 PM).
+- Members working weekends receive Monday and Tuesday off.
+- Basic fairness algorithm for weekend shift rotation (tracks weekend counts).
+- Web interface to view the generated schedule for the current week.
+- CSV export of the schedule.
+- Placeholder notification system (logs to console).
 
-## Setup and Installation
+## Prerequisites
 
-These instructions will guide you through setting up the application on your local machine.
+- Java JDK 11 or higher
+- Apache Maven 3.6.x or higher
 
-1.  **Clone the Repository (if applicable):**
-    If you have cloned this repository, navigate to the project's root directory.
+## How to Build
 
-2.  **Create a Python Virtual Environment:**
-    It's highly recommended to use a virtual environment to manage project dependencies.
+To build the project and package it into a JAR file, run the following command from the project root directory:
 
-    ```bash
-    # For Windows
-    python -m venv venv
-    .\venv\Scripts\activate
+```bash
+mvn clean install
+```
 
-    # For macOS and Linux
-    python3 -m venv venv
-    source venv/bin/activate
-    ```
+## How to Run
 
-3.  **Install Dependencies:**
-    Currently, the application relies on Flask.
+You can run the application using the Spring Boot Maven plugin:
 
-    ```bash
-    pip install Flask
-    ```
-    *Note: If the application is extended in the future to include a database or other libraries, additional dependencies will need to be installed.*
+```bash
+mvn spring-boot:run
+```
 
-## Running the Application
+Alternatively, after building, you can run the packaged JAR file:
 
-Once the setup is complete, you can run the Flask development server:
+```bash
+java -jar target/shift-scheduler-1.0-SNAPSHOT.jar
+```
+(Adjust the JAR filename based on the version in `pom.xml`)
 
-1.  **Ensure your virtual environment is activated.**
-2.  **Navigate to the project's root directory** (if you aren't already there).
-3.  **Run the application using the following command:**
+## Accessing the Application
 
-    ```bash
-    python app/main.py
-    ```
+Once the application is running, you can access the shift schedule by navigating to:
 
-4.  **Access the Application:**
-    Open your web browser and go to:
-    [http://127.0.0.1:5000/](http://127.0.0.1:5000/)
+[http://localhost:8080/schedule](http://localhost:8080/schedule)
 
-    The application runs in debug mode by default, which will automatically reload changes and provide debugging information in the browser if errors occur.
+From there, you can also export the schedule as a CSV file.
 
 ## Project Structure
 
-A brief overview of the key files and directories:
-
--   `app/`
-    -   `main.py`: The main Flask application file. It contains the Python code for the backend logic, API endpoints, and serves the HTML templates.
-    -   `templates/`: This directory holds the HTML templates.
-        -   `index.html`: The main page of the application, containing the structure for displaying shifts and the forms for interaction.
-    -   `static/`: This directory contains static files like CSS stylesheets.
-        -   `style.css`: Provides the styling for the application's frontend.
--   `README.md`: This file, providing information about the project.
--   `venv/` (typically): Directory for the Python virtual environment (if created as per instructions). This is usually added to `.gitignore`.
-
----
-
-This README provides a good starting point for users and developers looking to understand and run the Shift Scheduler application.
+- `src/main/java`: Contains the Java source code.
+  - `com.example.shiftscheduler.model`: Data model classes.
+  - `com.example.shiftscheduler.service`: Service interfaces and business logic.
+  - `com.example.shiftscheduler.service.impl`: Service implementations.
+  - `com.example.shiftscheduler.controller`: Spring MVC controllers.
+  - `com.example.shiftscheduler.ShiftSchedulerApplication`: Main Spring Boot application class.
+- `src/main/resources`: Contains application resources.
+  - `templates`: HTML templates (Thymeleaf).
+  - `application.properties`: Spring Boot configuration (currently empty/default).
+- `src/test/java`: Contains unit and integration tests.
+- `pom.xml`: Maven project configuration file.
