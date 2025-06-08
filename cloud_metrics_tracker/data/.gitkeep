@@ -1,0 +1,4 @@
+# This file is intentionally left empty.
+# It serves as a placeholder to ensure the 'data' directory is tracked by Git,
+# as Git does not track empty directories.
+# This directory will be used to store data related to cloud metrics.
