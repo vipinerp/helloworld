@@ -1,190 +1,160 @@
-/* General Page Layout */
+/* --- General Layout & Typography --- */
 body {
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
     line-height: 1.6;
     margin: 0;
-    padding: 20px;
-    background-color: #f4f4f4;
+    background-color: #f0f2f5;
     color: #333;
 }
 
-h1, h2 {
-    color: #333;
-    margin-bottom: 0.5em;
+header {
+    background-color: #ffffff;
+    padding: 1.5rem 2rem;
+    border-bottom: 1px solid #dcdcdc;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
 }
 
 h1 {
+    margin: 0;
+    font-size: 1.75rem;
+    color: #1a1a1a;
     text-align: center;
-    margin-bottom: 1em;
+}
+
+main {
+    padding: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+section {
+    background: #ffffff;
+    padding: 1.5rem 2rem;
+    margin-bottom: 2rem;
+    border-radius: 8px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.12), 0 1px 2px rgba(0,0,0,0.24);
 }
 
 h2 {
-    border-bottom: 1px solid #ddd;
-    padding-bottom: 0.3em;
-    margin-top: 1.5em;
+    font-size: 1.5rem;
+    color: #005a9e;
+    margin-top: 0;
+    margin-bottom: 1rem;
+    border-bottom: 2px solid #eef;
+    padding-bottom: 0.5rem;
 }
 
-/* Shifts Table */
-#shiftsTable {
+footer {
+    text-align: center;
+    padding: 1.5rem;
+    color: #666;
+    font-size: 0.9rem;
+}
+
+/* --- Achievements Section --- */
+.card-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.5rem;
+}
+
+.card {
+    border: 1px solid #ddd;
+    border-left: 5px solid #007bff;
+    padding: 1rem 1.5rem;
+    border-radius: 5px;
+    background-color: #f9f9f9;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.card h3 {
+    margin-top: 0;
+    font-size: 1.2rem;
+    color: #333;
+}
+
+.card .date {
+    display: block;
+    font-size: 0.85rem;
+    color: #777;
+    margin-top: 0.5rem;
+    text-align: right;
+}
+
+/* --- Tables (Projects & Tickets) --- */
+table {
     width: 100%;
     border-collapse: collapse;
-    margin-top: 20px;
-    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    margin-top: 1rem;
 }
 
-#shiftsTable th, #shiftsTable td {
-    border: 1px solid #ddd;
-    padding: 12px;
+th, td {
+    padding: 12px 15px;
     text-align: left;
+    border-bottom: 1px solid #ddd;
 }
 
-#shiftsTable th {
-    background-color: #007bff;
-    color: white;
-    font-weight: bold;
+th {
+    background-color: #f7f7f7;
+    font-weight: 600;
+    color: #444;
+    text-transform: uppercase;
+    font-size: 0.85em;
 }
 
-#shiftsTable tbody tr:nth-child(even) {
-    background-color: #f9f9f9;
+tbody tr {
+    transition: background-color 0.2s ease;
 }
 
-#shiftsTable tbody tr:hover {
+tbody tr:hover {
     background-color: #f1f1f1;
 }
 
-#shiftsTable td.actions button {
-    margin-right: 5px;
-    padding: 6px 10px;
-    font-size: 0.9em;
+tbody tr:last-child td {
+    border-bottom: none;
 }
 
-/* Input Form */
-#shiftForm {
-    background-color: #fff;
-    padding: 25px;
-    border-radius: 8px;
-    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-    margin-bottom: 30px;
+/* --- Status & Priority Highlighting --- */
+/* Project Statuses */
+.status-in-progress { background-color: #fffbe6; }
+.status-completed { background-color: #f0fff4; }
+.status-on-track { background-color: #e6f7ff; }
+.status-planning { background-color: #f6f6f6; }
+
+/* Ticket Priorities */
+.priority-high { border-left: 4px solid #f44336; }
+.priority-critical { border-left: 4px solid #d32f2f; font-weight: bold; }
+.priority-medium { border-left: 4px solid #ff9800; }
+.priority-low { border-left: 4px solid #4caf50; }
+
+/* Add some subtle alternating row color for better readability */
+tbody tr:nth-child(even) {
+    background-color: #fafafa;
 }
 
-#shiftForm div {
-    margin-bottom: 15px;
-}
-
-#shiftForm label {
-    display: block;
-    margin-bottom: 5px;
-    font-weight: bold;
-    color: #555;
-}
-
-#shiftForm input[type="text"],
-#shiftForm input[type="datetime-local"] {
-    width: calc(100% - 22px); /* Account for padding and border */
-    padding: 10px;
-    border: 1px solid #ccc;
-    border-radius: 4px;
-    box-sizing: border-box; /* Important for width calculation */
-}
-
-#shiftForm input[type="text"]:focus,
-#shiftForm input[type="datetime-local"]:focus {
-    border-color: #007bff;
-    outline: none;
-    box-shadow: 0 0 0 0.1rem rgba(0,123,255,.25);
-}
-
-/* Buttons */
-button {
-    background-color: #007bff;
-    color: white;
-    border: none;
-    padding: 10px 15px;
-    text-align: center;
-    text-decoration: none;
-    display: inline-block;
-    font-size: 1em;
-    border-radius: 4px;
-    cursor: pointer;
-    transition: background-color 0.3s ease;
-}
-
-button:hover {
-    background-color: #0056b3;
-}
-
-#shiftForm button[type="submit"] {
-    background-color: #28a745; /* Green for Add/Update */
-}
-
-#shiftForm button[type="submit"]:hover {
-    background-color: #1e7e34;
-}
-
-#shiftForm #cancelEditButton {
-    background-color: #6c757d; /* Gray for Cancel */
-    margin-left: 10px;
-}
-
-#shiftForm #cancelEditButton:hover {
-    background-color: #545b62;
-}
-
-/* Ensure actions buttons in table are styled consistently */
-#shiftsTable .actions button {
-    background-color: #ffc107; /* Yellow for Edit */
-    color: #333;
-}
-#shiftsTable .actions button:hover {
-    background-color: #e0a800;
-}
-
-#shiftsTable .actions button + button { /* Delete button */
-    background-color: #dc3545; /* Red for Delete */
-    color: white;
-}
-#shiftsTable .actions button + button:hover {
-    background-color: #b02a37;
-}
-
-/* Responsive considerations for smaller screens */
-@media (max-width: 600px) {
-    body {
-        padding: 10px;
-    }
-
-    #shiftForm input[type="text"],
-    #shiftForm input[type="datetime-local"],
-    #shiftForm button {
-        width: 100%;
-        margin-bottom: 10px; /* Add some space between stacked elements */
-    }
-
-    #shiftForm div {
-        display: flex;
-        flex-direction: column;
-    }
-
-    #shiftForm label {
-        width: auto; /* Allow label to take full width */
-        margin-bottom: 5px;
+/* --- Responsive Design --- */
+@media (max-width: 768px) {
+    main {
+        padding: 1rem;
     }
     
-    #shiftForm button,
-    #shiftForm #cancelEditButton {
-        width: auto; /* Allow buttons to size to content or be styled more specifically */
-        margin-left: 0; /* Reset margin for stacked layout */
+    h1 {
+        font-size: 1.5rem;
     }
     
-    #shiftsTable, #shiftsTable th, #shiftsTable td {
-        font-size: 0.9em;
+    h2 {
+        font-size: 1.3rem;
     }
-    #shiftsTable td.actions button {
+
+    /* Force tables to not be responsive, but allow horizontal scroll */
+    table {
         display: block;
-        margin-bottom: 5px;
-        width: 100%;
-    }
-    #shiftsTable td.actions button:last-child {
-        margin-bottom: 0;
+        overflow-x: auto;
+        white-space: nowrap;
     }
 }
